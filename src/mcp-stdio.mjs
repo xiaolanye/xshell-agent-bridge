@@ -13,7 +13,7 @@ const SEND_POLICY = {
   normal: 'normal 模式下，普通输入直接发送。已证明只读的命令替换、纯算术扩展，以及无代码参数的解释器版本查询可以直接发送；识别出的危险命令、无法确认为只读的替换、引号内仍会执行的 SQL，以及标为高风险或严重风险的输入需要 Xshell 本地确认。',
   full: 'full 模式下，终端输入跳过危险命令检查和 Xshell 本地弹窗，发送前仍须获得用户对操作的明确授权。',
 }[SAFETY_MODE];
-const INTERRUPT_POLICY = SAFETY_MODE === 'full' ? '直接发送 Ctrl+C。' : 'Xshell 会弹窗确认 Ctrl+C。';
+const INTERRUPT_POLICY = '直接发送 Ctrl+C。';
 const RESULT_POLICY = '发送后最多等 3 秒看提示符；promptDetected=false 时先 read_screen 复核再发下一条。涉及中文的内容须自行转成 ASCII 转义后再发送，只转中文部分，纯 ASCII 命令不用处理。';
 const PROTOCOL_VERSION = '2025-06-18';
 const downloadManager = new SftpDownloadManager();

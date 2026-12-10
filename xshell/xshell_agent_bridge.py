@@ -2155,13 +2155,12 @@ def execute_job(job):
                 + "”操作。该命令没有发送；如确有需要，请用户在 Xshell 中亲自输入。"
             )
 
-        confirmation_required = mode == "safe" or (
-            mode == "normal" and (
+        confirmation_required = action_type == "send" and (
+            mode == "safe" or (mode == "normal" and (
                 job.get("confirmationRequired") is not False
-                or action_type == "interrupt"
                 or bool(blocked_category)
                 or action.get("riskLevel") in ("high", "critical")
-            )
+            ))
         )
         if confirmation_required:
             result["confirmationReason"] = confirmation_reason(job, analysis)

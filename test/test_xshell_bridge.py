@@ -78,7 +78,7 @@ class BridgeExecutionTests(unittest.TestCase):
 
     def test_interrupt_behavior_and_unknown_mode(self):
         action = {"type": "interrupt"}
-        for mode, dialogs, sent in (("safe", 1, ["\x03"]), ("normal", 1, ["\x03"]),
+        for mode, dialogs, sent in (("safe", 0, ["\x03"]), ("normal", 0, ["\x03"]),
                                     ("full", 0, ["\x03"]), ("typo", 0, [])):
             with self.subTest(mode=mode):
                 self.run_job(mode, action, confirmationRequired=False)

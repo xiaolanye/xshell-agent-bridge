@@ -176,7 +176,7 @@ Agent 不得请求、代填、传输或保存密码、口令、Passphrase、PIN�
 | `xshell_list_sessions` | 列出已接入的标签页 | 否 |
 | `xshell_read_screen` | 读取最新可见屏幕 | 否 |
 | `xshell_send` | 发送文本，提供解释、预期结果和风险，按当前模式处理 | 是 |
-| `xshell_interrupt` | 发送 `Ctrl+C`，在 `safe` 和 `normal` 下需要本地确认 | 是 |
+| `xshell_interrupt` | 直接发送 `Ctrl+C`，所有模式均免 Xshell 本地确认 | 是 |
 | `xshell_wait_for` | 等待屏幕出现目标文本 | 否 |
 | `sftp_download` | 提议从服务器下载单个文件；两次本地确认，密码由用户在独立终端输入 | 不写终端；写入本机 `downloads/` |
 | `sftp_upload` | 提议把 `downloads/` 中的单个文件安全上传到服务器；远程校验并禁止覆盖 | 不写 Xshell；在服务器创建文件 |

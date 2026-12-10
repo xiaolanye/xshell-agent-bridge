@@ -170,7 +170,7 @@ export class XshellBridgeCore {
       throw new BridgeError('当前 Xshell 标签页只支持 safe。请重新运行新版 Xshell 桥接脚本。', 409, 'SAFETY_MODE_UNAVAILABLE');
     }
     this.validateAction(action);
-    let confirmationRequired = safetyMode !== 'full';
+    let confirmationRequired = action.type === 'send' && safetyMode !== 'full';
     let safetyReview = null;
     if (action.type === 'send') {
       const analysis = safetyMode === 'full' ? null : analyzeCommand(action.text);
