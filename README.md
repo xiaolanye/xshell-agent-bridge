@@ -269,3 +269,5 @@ npm run demo:bridge # 运行模拟 Xshell 演示
 纯 ASCII 命令无需处理。
 
 **完成判定基于屏幕文本。** 发送后最多等 `bridge.waitForPromptMs`（默认 3000ms），等屏幕最后一行回到发送前的提示符。返回的 `promptDetected=false` 表示没等到，命令可能仍在执行，应先 `xshell_read_screen` 复核。判据存在误报可能：命令输出恰好打印出与提示符同形的行时会被当作结束。交互式客户端（mysql、sqlplus、redis-cli）与改变提示符的命令（cd、su、ssh）通常都会走到超时，属正常现象。
+
+**动态命令会要求确认。** 变量或命令替换出现在命令位、`eval`、`xargs`、`find -delete` 等写法无法静态确认，normal 模式下都会弹窗。给 agent 的建议是两步走：先用只读命令查到具体值，再发字面量命令。
